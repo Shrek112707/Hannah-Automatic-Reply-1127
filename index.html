@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Trigger Email on Keyword</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+    <h2>Type the magic word:</h2>
+    <input type="text" id="magicInput" placeholder="Start typing..." autofocus>
+    <p id="status"></p>
+
+    <script>
+        // Initialize EmailJS with your Public Key
+        (function() {
+            emailjs.init("LOBy-ZuOzcwB6o5TL"); 
+        })();
+
+        const inputField = document.getElementById('magicInput');
+        const statusText = document.getElementById('status');
+        let hasSent = false; // Prevents sending multiple emails if they keep typing
+
+        inputField.addEventListener('input', (e) => {
+            const val = e.target.value.toUpperCase();
+            
+            if (val === "ARPON1127" && !hasSent) {
+                sendEmail();
+                hasSent = true; 
+            }
+        });
+
+        function sendEmail() {
+            statusText.innerText = "Keyword detected! Sending email...";
+            
+            const templateParams = {
+                message: "The keyword ARPON was typed on your website!",
+                to_name: "Admin"
+            };
+
+            emailjs.send('service_zdle2oc', 'template_xq8i459', templateParams)
+                .then(() => {
+                    statusText.innerText = "Email sent successfully!";
+                }, (error) => {
+                    statusText.innerText = "Failed to send: " + JSON.stringify(error);
+                });
+        }
+    </script>
+</body>
+</html>
